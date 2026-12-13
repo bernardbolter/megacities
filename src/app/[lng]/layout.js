@@ -15,6 +15,10 @@ export const metadata = {
   description: 'Composite country portraits',
 }
 
+export const viewport = {
+  themeColor: '#242526',
+}
+
 export default async function LngLayout({ children, params }) {
   const { lng } = await params
   if (!languages.includes(lng)) notFound()
@@ -28,6 +32,8 @@ export default async function LngLayout({ children, params }) {
 
   return (
     <html lang={lng} dir={dir(lng)} className={htmlClassName}>
+      {/* Tiny title-glyph subsets — every page, titles only */}
+      <link rel="stylesheet" href="/fonts/title-glyphs.css" />
       {script ? <link rel="stylesheet" href={script.href} /> : null}
       <body
         className={`${notoSans.className} antialiased`}

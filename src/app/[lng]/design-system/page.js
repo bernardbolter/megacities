@@ -1,5 +1,6 @@
 import { languages } from '@/config/locales'
 import { notoSansMono } from '@/fonts/base'
+import SatelliteMark from '@/components/brand/SatelliteMark'
 
 export async function generateStaticParams() {
   return languages.map((lng) => ({ lng }))
@@ -92,6 +93,42 @@ export default async function DesignSystemPage({ params }) {
           ))}
         </nav>
       </header>
+
+      <Section title="Brand">
+        <p className="mb-[calc(var(--spacing-gutter)*3)] text-sm text-white-50">
+          SatelliteMark — currentColor; shown light on photobox and photobox on light.
+        </p>
+        <div className="grid gap-[calc(var(--spacing-gutter)*4)] tablet:grid-cols-2">
+          <div className="border border-white-10 bg-photobox p-[calc(var(--spacing-gutter)*3)]">
+            <div className="mb-gutter font-mono text-xs text-white-50">
+              light · #ededed on photobox
+            </div>
+            <div className="flex flex-wrap items-end gap-[calc(var(--spacing-gutter)*3)] text-light">
+              {[16, 32, 64, 128].map((size) => (
+                <div key={`light-${size}`} className="flex flex-col items-center gap-gutter">
+                  <SatelliteMark size={size} title={`SatelliteMark ${size}px`} />
+                  <span className="font-mono text-[10px] text-white-50">{size}px</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="border border-white-10 bg-light p-[calc(var(--spacing-gutter)*3)]">
+            <div className="mb-gutter font-mono text-xs text-photobox opacity-60">
+              photobox · #242526 on light
+            </div>
+            <div className="flex flex-wrap items-end gap-[calc(var(--spacing-gutter)*3)] text-photobox">
+              {[16, 32, 64, 128].map((size) => (
+                <div key={`dark-${size}`} className="flex flex-col items-center gap-gutter">
+                  <SatelliteMark size={size} title={`SatelliteMark ${size}px`} />
+                  <span className="font-mono text-[10px] text-photobox opacity-60">
+                    {size}px
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
 
       <Section title="Colours">
         <div className="grid grid-cols-2 gap-[calc(var(--spacing-gutter)*3)] tablet:grid-cols-3 desktop:grid-cols-5">

@@ -30,10 +30,11 @@ export function useTranslation(lng, ns, options) {
   const { i18n } = useTranslationOrg(ns, options)
   const namespace = Array.isArray(ns) ? ns[0] : ns
 
-  // Keep i18n instance in sync with the route (server + client).
-  if (lng && i18n.resolvedLanguage !== lng) {
-    i18n.changeLanguage(lng)
-  }
+  useEffect(() => {
+    if (lng && i18n.resolvedLanguage !== lng) {
+      i18n.changeLanguage(lng)
+    }
+  }, [lng, i18n])
 
   useEffect(() => {
     if (cookies.i18next === lng) return

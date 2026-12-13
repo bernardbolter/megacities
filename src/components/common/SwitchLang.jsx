@@ -35,7 +35,7 @@ export default function SwitchLang({ lng }) {
   }
 
   const goToArtwork = (code, slug) => {
-    push(`/${code}/${slug}`)
+    push(`/${code}/series#${slug}`)
     setMenuOpen(false)
   }
 

@@ -5,9 +5,11 @@ import { cookieName, fallbackLng, languages } from '@/config/locales'
 acceptLanguage.languages(languages)
 
 export const config = {
-  // Exclude static public assets (images/, etc.) so locale redirect does not eat them
+  // Exclude static / brand assets so locale redirect does not eat them.
+  // `.*\\..*` covers extensioned paths (icon.svg, favicon.ico, apple-icon.png,
+  // manifest.webmanifest, /icons/*.png). Explicit names kept for clarity.
   matcher: [
-    '/((?!api|_next/static|_next/image|images|assets|favicon.ico|sw.js|.*\\..*).*)',
+    '/((?!api|_next/static|_next/image|images|assets|icons|favicon\\.ico|icon\\.svg|apple-icon\\.png|manifest\\.webmanifest|sw\\.js|.*\\..*).*)',
   ],
 }
 

@@ -92,33 +92,148 @@ body {
   color: var(--color-light);
 }
 
+/* Title glyphs — tiny self-hosted subsets (see /fonts/title-glyphs.css) */
+.artwork-title__native {
+  font-family:
+    "Noto Sans SC Title",
+    "Noto Sans JP Title",
+    "Noto Sans KR Title",
+    "Noto Sans Arabic Title",
+    "Noto Sans Devanagari Title",
+    var(--font-noto-sans),
+    "Noto Sans",
+    sans-serif;
+}
+
+.artwork-title__localized {
+  font-size: 0.72em;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
 /* react-globe.gl hover label (HTML string) */
 .globe-label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 220px;
   background: var(--color-black-60);
   padding: var(--spacing-gutter) 10px;
   border-radius: 5px;
   color: var(--color-light);
 }
 
-.globe-label h5 {
-  font-size: 14px;
-  font-weight: 400;
-  margin: 0 0 4px;
+.globe-label__media {
+  position: relative;
+  flex-shrink: 0;
 }
 
-.globe-label h4 {
-  font-size: 12px;
-  font-weight: 400;
-  margin: 0;
+.globe-label__thumb {
+  display: block;
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  background: var(--color-photobox-70);
+}
+
+.globe-label__thumb.is-missing,
+.globe-label__thumb--placeholder {
+  display: block;
+  width: 48px;
+  height: 64px;
+  background: var(--color-photobox-70);
+  border: 1px dashed var(--color-light-50);
+  box-sizing: border-box;
+}
+
+.globe-label__flag {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 12px;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.globe-label__text {
+  min-width: 0;
+}
+
+.globe-label .artwork-title__native {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.globe-label .artwork-title__localized {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.globe-label__pop {
+  margin: 6px 0 0;
+  font-size: 11px;
   font-family: var(--font-mono);
+  opacity: 0.8;
 }
 
-.globe-label p {
-  font-size: 9px;
-  font-weight: 900;
-  margin: 0 0 3px;
-  text-transform: uppercase;
-  color: var(--color-white-50);
+.scroll-chevron {
+  animation: scroll-chevron-bounce 1.6s var(--ease-default) infinite;
+}
+
+@keyframes scroll-chevron-bounce {
+  0%,
+  100% {
+    transform: rotate(-90deg) translateX(0);
+  }
+  50% {
+    transform: rotate(-90deg) translateX(5px);
+  }
+}
+
+.drag-hint-icon {
+  animation: drag-hint-nudge 1.4s var(--ease-default) infinite;
+}
+
+.drag-hint-arrow {
+  transform-origin: 49px 16px;
+  animation: drag-hint-arrow 1.4s var(--ease-default) infinite;
+}
+
+@keyframes drag-hint-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes drag-hint-arrow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-hint-icon,
+  .drag-hint-arrow,
+  .scroll-chevron {
+    animation: none;
+  }
+}
+
+.portrait-row {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-white-20) transparent;
 }
 
 /* Nav cancel icon (Cancel.jsx) */
