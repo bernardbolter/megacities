@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Design tokens — extracted from megacities24/src/styles/vars.scss
+  and consolidated overlay opacities used across the old SCSS.
+  Do not invent new colours; extend only from the old look.
+*/
+
+@theme {
+  /* Colours */
+  --color-photobox: #242526;
+  --color-photobox-70: rgba(36, 37, 38, 0.7);
+  --color-med: #48494a;
+  --color-light: #ededed;
+  --color-light-50: rgba(237, 237, 237, 0.5);
+
+  /* White overlay scale */
+  --color-white-5: rgba(255, 255, 255, 0.05);
+  --color-white-10: rgba(255, 255, 255, 0.1);
+  --color-white-15: rgba(255, 255, 255, 0.15);
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  --color-white-30: rgba(255, 255, 255, 0.3);
+  --color-white-50: rgba(255, 255, 255, 0.5);
+  --color-white-70: rgba(255, 255, 255, 0.7);
+  --color-white-90: rgba(255, 255, 255, 0.9);
+
+  /* Black overlay scale */
+  --color-black-30: rgba(0, 0, 0, 0.3);
+  --color-black-50: rgba(0, 0, 0, 0.5);
+  --color-black-60: rgba(0, 0, 0, 0.6);
+
+  /* Spacing — $gutter: 7px */
+  --spacing-gutter: 7px;
+
+  /*
+    Breakpoints (min-width) — from vars.scss:
+      $mobile-break: 481px
+      $tablet-break: 769px
+      $desktop-break: 1025px
+      $jumbo-break: 1201px
+
+    Legacy $medium: 650px / $large: 1000px — NOT in the scale below.
+    Used in the old repo only in:
+      - city.scss ($medium — city panel / label layout)
+      - skate-city.scss ($medium — skate city panels)
+      - about.scss ($medium — about layout)
+      - typewriter.scss ($medium + $large — typewriter sizes)
+    Decide later whether to merge into tablet/desktop or keep as one-offs.
+  */
+  --breakpoint-mobile: 481px;
+  --breakpoint-tablet: 769px;
+  --breakpoint-desktop: 1025px;
+  --breakpoint-jumbo: 1201px;
+
+  /* Motion — $fast / $regular / $slow (all ease) */
+  --duration-fast: 500ms;
+  --duration-regular: 750ms;
+  --duration-slow: 1000ms;
+  --ease-default: ease;
+
+  /*
+    Z-index directory (ported from megacities24 index.scss):
+      -1 : background
+       0 : main megacity image
+       1–199 : city image layers
+     200–299 : navigation
+     300–399 : mega navigation
+     400–499 : image navigation
+  */
+  --z-index-background: -1;
+  --z-index-image: 0;
+  --z-index-city: 1;
+  --z-index-nav: 200;
+  --z-index-mega-nav: 300;
+  --z-index-image-nav: 400;
+
+  /* Fonts — wired from next/font CSS variables */
+  --font-sans: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --font-sc: var(--font-noto-sans-sc), "Noto Sans SC", sans-serif;
+  --font-arabic: var(--font-noto-sans-arabic), "Noto Sans Arabic", sans-serif;
+  --font-mono: var(--font-noto-sans-mono), "Noto Sans Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base — photobox bg, light text, antialiased */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-photobox);
+  color: var(--color-light);
+}
+
+/* react-globe.gl hover label (HTML string) */
+.globe-label {
+  background: var(--color-black-60);
+  padding: var(--spacing-gutter) 10px;
+  border-radius: 5px;
+  color: var(--color-light);
+}
+
+.globe-label h5 {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0 0 4px;
+}
+
+.globe-label h4 {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0;
+  font-family: var(--font-mono);
+}
+
+.globe-label p {
+  font-size: 9px;
+  font-weight: 900;
+  margin: 0 0 3px;
+  text-transform: uppercase;
+  color: var(--color-white-50);
+}
+
+/* Nav cancel icon (Cancel.jsx) */
+.nav-cancel-cross {
+  transform: rotate(0deg);
+  transform-origin: center center;
+  transition: transform var(--duration-fast) var(--ease-default);
+}
+
+.nav-cancel-cross-off {
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) var(--ease-default);
 }
